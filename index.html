@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSure Support | Returns, Claims &amp; RMA</title>
+<meta name="description" content="TechSure customer support: start a return or damage claim, check a claim status, update or cancel a claim with our 24/7 voice assistant.">
+<style>
+  :root {
+    --navy: #0f2a44;
+    --blue: #1f6feb;
+    --blue-dark: #1857bd;
+    --teal: #0fa3a3;
+    --bg: #f5f7fa;
+    --text: #1d2733;
+    --muted: #5b6878;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar + header */
+  .topbar { background: var(--navy); color: #c9d6e3; font-size: 13px; }
+  .topbar .wrap { display: flex; justify-content: space-between; padding-top: 6px; padding-bottom: 6px; gap: 12px; flex-wrap: wrap; }
+  header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; color: var(--navy); text-decoration: none; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--blue), var(--teal)); display: grid; place-items: center; color: #fff; font-size: 18px; }
+  nav a { margin-left: 24px; color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav a:hover { color: var(--blue); }
+
+  /* Hero */
+  .hero { background: linear-gradient(120deg, var(--navy) 0%, #17406a 60%, #1b5a7a 100%); color: #fff; padding: 72px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: #8fd3d3; font-weight: 600; }
+  .hero h1 { font-size: 42px; line-height: 1.15; margin: 12px 0 16px; }
+  .hero p.lead { font-size: 18px; color: #d4e0ec; margin: 0 0 28px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 13px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; border: 1px solid #7f9bb8; margin-left: 10px; }
+  .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); padding: 24px; }
+  .hero-card h3 { margin: 0 0 12px; font-size: 18px; }
+  .hero-card ol { margin: 0; padding-left: 20px; color: #d4e0ec; }
+  .hero-card li { margin-bottom: 8px; }
+  .call-hint { margin-top: 16px; font-size: 14px; color: #8fd3d3; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  h2 { font-size: 30px; margin: 0 0 8px; color: var(--navy); }
+  .section-lead { color: var(--muted); margin: 0 0 32px; max-width: 700px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .card .icon { width: 44px; height: 44px; border-radius: 10px; background: #e8f0fe; color: var(--blue); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; margin-bottom: 12px; }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  details { background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; padding: 0 20px; }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; position: relative; padding-right: 28px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 22px; color: var(--blue); }
+  details[open] summary::after { content: "\2013"; }
+  details p { margin: 0 0 18px; color: var(--muted); }
+
+  /* Banner */
+  .banner { background: linear-gradient(120deg, var(--blue), var(--teal)); color: #fff; border-radius: var(--radius); padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .banner h2 { color: #fff; }
+  .banner p { margin: 0; color: #e6f2ff; }
+  .banner .btn { background: #fff; color: var(--navy); }
+
+  footer { background: var(--navy); color: #9fb2c6; padding: 40px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer strong { color: #fff; }
+
+  /* Click-to-Call widget: keep it in the bottom-right corner.
+     The widget renders its own markup; these rules pin its outer container. */
+  .webrtc_widget_container {
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 24px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 9999 !important;
+  }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Support available 24/7 by voice in English and Spanish</span>
+    <span>Returns &amp; claims support for TechSure orders</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="logo-mark">T</span>TechSure</a>
+    <nav>
+      <a href="#services">Claims &amp; Returns</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Customer Support Center</div>
+      <h1>Returns and claims, handled in one call.</h1>
+      <p class="lead">Talk to the TechSure voice assistant to start a return or damage claim, check where your claim stands, add a tracking number, or cancel a claim you no longer need. No hold music, any time of day.</p>
+      <a href="#how" class="btn">How it works</a>
+    </div>
+    <div class="hero-card">
+      <h3>Talk to us now</h3>
+      <ol>
+        <li>Click <strong>Start a Call</strong> in the bottom-right corner.</li>
+        <li>Allow microphone access when your browser asks.</li>
+        <li>Tell the assistant what you need, in English or Spanish.</li>
+      </ol>
+      <div class="call-hint">Tip: use a headset for the clearest audio.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What our voice assistant can do</h2>
+    <p class="section-lead">Everything you need after your purchase, from the first report of a problem to the final update on your return.</p>
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon">&#10010;</div>
+        <h3>Start a new claim</h3>
+        <p>Report a damaged or faulty product from your order and get a claim number right away.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128269;</div>
+        <h3>Check claim status</h3>
+        <p>Give your claim number and hear its current status, such as Awaiting Return.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#9998;</div>
+        <h3>Update a claim</h3>
+        <p>Add a return tracking number, a note about the issue, or new contact details.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#10005;</div>
+        <h3>Cancel a claim</h3>
+        <p>No longer need the return? Cancel an eligible claim after a quick confirmation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="section-lead">To protect your account, we confirm who you are before we open or change any claim. General questions never need verification.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Have your order ready</h3>
+        <p>You will need your <strong>order number</strong> (for example ORD-123456), the <strong>postal code</strong> on the order, and the <strong>phone number</strong> on the order.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Verify in seconds</h3>
+        <p>The assistant checks your details against your order. Calling from a different phone? Just say the phone number on the order when asked.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Get it done</h3>
+        <p>Start, check, update or cancel your claim. After a new claim or an update, you can have a claim summary link sent to your email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div><strong>TechSure</strong> Consumer Electronics<br>Customer Support &middot; Returns &amp; Claims</div>
+    <div>&copy; 2026 TechSure. TechSure is a fictional company created for a NiCE Cognigy capstone project.</div>
+  </div>
+</footer>
+
+<!-- Cognigy Click-to-Call widget -->
+<script src="https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js"></script>
+<script>
+	addEventListener("load", (event) => {if (window.initWebRTCWidget) {window.initWebRTCWidget("https://cognigy-endpoint-na1.nicecxone.com/71153cc0492abb76b480c387b602a700733a0d383efbd3224c16953adf269ee9")}});
+</script>
+</body>
+</html>
