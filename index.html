@@ -294,8 +294,13 @@
       // userId carries the page language to the Flow: "ts-en-xxxxxxxxxx" / "ts-es-xxxxxxxxxx".
       // Letters only: IDV Init reads input.userId as a possible phone number,
       // so random digits could become a fake caller number.
-      var abc = 'abcdefghijklmnopqrstuvwxyz', rnd = '';
-      for (var i = 0; i < 10; i++) rnd += abc[Math.floor(Math.random() * 26)];
+      //added testing uid
+      var uid = new URLSearchParams(window.location.search).get('uid');
+      if (uid && /^[a-zA-Z]{1,20}$/.test(uid)) {
+        rnd = uid.toLowerCase();
+      } else {
+        for (var i = 0; i < 10; i++) rnd += abc[Math.floor(Math.random() * 26)];
+      }
 
       window.initWebRTCWidget("https://cognigy-endpoint-na1.nicecxone.com/71153cc0492abb76b480c387b602a700733a0d383efbd3224c16953adf269ee9", {
         userId: 'ts-' + PAGE_LANG + '-' + rnd
