@@ -291,10 +291,9 @@
         console.error('[Landing] initWebRTCWidget not found');
         return;
       }
-      // userId carries the page language to the Flow: "ts-en-xxxxxxxxxx" / "ts-es-xxxxxxxxxx".
-      // Letters only: IDV Init reads input.userId as a possible phone number,
-      // so random digits could become a fake caller number.
-      //added testing uid
+      var abc = 'abcdefghijklmnopqrstuvwxyz', rnd = '';
+      // Testing: ?uid=<letters> gives a fixed userId (ts-<lang>-<uid>) for Cognigy live follow.
+      // Letters only, so IDV Init can't read it as a phone number.
       var uid = new URLSearchParams(window.location.search).get('uid');
       if (uid && /^[a-zA-Z]{1,20}$/.test(uid)) {
         rnd = uid.toLowerCase();
